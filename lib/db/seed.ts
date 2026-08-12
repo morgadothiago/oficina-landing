@@ -70,7 +70,7 @@ async function main() {
   await db
     .insert(users)
     .values({ email: adminEmail, passwordHash, name: "Admin" })
-    .onConflictDoNothing({ target: users.email });
+    .onConflictDoUpdate({ target: users.email, set: { passwordHash } });
 
   console.log("Seed concluído.");
 }
