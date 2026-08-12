@@ -1,6 +1,8 @@
-import { stats } from "@/lib/config";
+import { getStats } from "@/lib/data/stats";
 
-export default function About() {
+export default async function About() {
+  const stats = await getStats();
+
   return (
     <section id="sobre" className="bg-surface">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
@@ -22,7 +24,7 @@ export default function About() {
           <div className="grid grid-cols-2 gap-4">
             {stats.map((stat) => (
               <div
-                key={stat.label}
+                key={stat.id}
                 className="rounded-2xl border border-border bg-background p-6 text-center"
               >
                 <div className="text-2xl font-extrabold text-primary-dark sm:text-3xl">

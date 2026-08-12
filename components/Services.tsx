@@ -1,7 +1,7 @@
 import { Battery, Car, Gauge, Settings, Shield, Wrench, type LucideIcon } from "lucide-react";
-import { services, type Service } from "@/lib/config";
+import { getServices } from "@/lib/data/services";
 
-const icons: Record<Service["icon"], LucideIcon> = {
+const icons: Record<string, LucideIcon> = {
   wrench: Wrench,
   gauge: Gauge,
   battery: Battery,
@@ -10,7 +10,9 @@ const icons: Record<Service["icon"], LucideIcon> = {
   shield: Shield,
 };
 
-export default function Services() {
+export default async function Services() {
+  const services = await getServices();
+
   return (
     <section id="servicos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
       <div className="max-w-xl">
@@ -23,10 +25,10 @@ export default function Services() {
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => {
-          const Icon = icons[service.icon];
+          const Icon = icons[service.icon] ?? Wrench;
           return (
             <div
-              key={service.title}
+              key={service.id}
               className="rounded-2xl border border-border bg-background p-6 transition hover:border-primary/40 hover:shadow-sm"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary-dark">

@@ -1,7 +1,9 @@
 import { Star } from "lucide-react";
-import { testimonials } from "@/lib/config";
+import { getTestimonials } from "@/lib/data/testimonials";
 
-export default function Testimonials() {
+export default async function Testimonials() {
+  const testimonials = await getTestimonials();
+
   return (
     <section id="depoimentos" className="bg-surface">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
@@ -11,7 +13,7 @@ export default function Testimonials() {
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {testimonials.map((t) => (
-            <div key={t.name} className="rounded-2xl border border-border bg-background p-6">
+            <div key={t.id} className="rounded-2xl border border-border bg-background p-6">
               <div className="flex gap-1 text-primary">
                 {Array.from({ length: 5 }, (_, i) => (
                   <Star

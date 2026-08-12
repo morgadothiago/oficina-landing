@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/lib/config";
+import { getSiteSettings } from "@/lib/data/settings";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,11 +13,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
-  description:
-    "Revisão, freios, suspensão, troca de óleo e diagnóstico automotivo. Orçamento sem compromisso, agende pelo WhatsApp.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return {
+    title: `${settings.name} — ${settings.tagline}`,
+    description:
+      "Revisão, freios, suspensão, troca de óleo e diagnóstico automotivo. Orçamento sem compromisso, agende pelo WhatsApp.",
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
